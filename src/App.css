@@ -1,165 +1,374 @@
 /* src/App.css */
-/* Styles généraux */
-.App {
-  text-align: center;
-  min-height: 100vh;
-  background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
-  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+
+/* RESET ET STYLES GÉNÉRAUX */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
 
-/* En-tête */
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
+  background-color: #f8fafc;
+  color: #334155;
+  line-height: 1.6;
+}
+
+/* CONTENEUR PRINCIPAL DE L'APP */
+.App {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* EN-TÊTE */
 .App-header {
-  background-color: #282c34;
-  padding: 20px;
+  background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
   color: white;
-  margin-bottom: 30px;
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  padding: 3rem 1rem;
+  text-align: center;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
 }
 
 .App-header h1 {
-  margin: 0;
   font-size: 2.5rem;
-  color: #61dafb;
+  font-weight: 300;
+  margin-bottom: 0.5rem;
+  letter-spacing: -0.5px;
 }
 
 .App-header p {
-  margin-top: 10px;
-  opacity: 0.8;
-}
-
-/* Section principale */
-.App-main {
-  max-width: 800px;
-  margin: 0 auto;
-  padding: 0 20px;
-}
-
-/* Composant PersonProfile */
-.person-profile {
-  background: white;
-  border-radius: 15px;
-  padding: 30px;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
-  margin-bottom: 30px;
-}
-
-/* Bouton */
-.toggle-button {
-  background-color: #61dafb;
-  color: #282c34;
-  border: none;
-  padding: 12px 24px;
   font-size: 1.1rem;
-  border-radius: 50px;
-  cursor: pointer;
-  transition: all 0.3s ease;
-  font-weight: bold;
-  margin-bottom: 30px;
+  opacity: 0.85;
+  font-weight: 300;
 }
 
-.toggle-button:hover {
-  background-color: #4fa8c7;
-  transform: translateY(-2px);
-  box-shadow: 0 5px 15px rgba(97, 218, 251, 0.4);
+/* CONTENU PRINCIPAL */
+.App-main {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 3rem 1rem;
 }
 
-/* Carte de profil */
-.profile-card {
+/* CONTENEUR DU PROFIL - TOUT CENTRÉ */
+.person-profile-container {
+  max-width: 800px;
+  width: 100%;
+  margin: 0 auto;
   display: flex;
   flex-direction: column;
   align-items: center;
-  background: #f8f9fa;
-  border-radius: 10px;
-  padding: 25px;
-  margin-bottom: 30px;
-  animation: fadeIn 0.5s ease;
+  gap: 2rem;
+}
+
+/* BOUTON */
+.button-container {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+.toggle-button {
+  background: #3b82f6;
+  color: white;
+  border: none;
+  padding: 1rem 2rem;
+  font-size: 1.1rem;
+  font-weight: 500;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.25);
+  letter-spacing: 0.3px;
+}
+
+.toggle-button:hover {
+  background: #2563eb;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(59, 130, 246, 0.35);
+}
+
+.toggle-button:active {
+  transform: translateY(0);
+}
+
+/* CARTE DE PROFIL */
+.profile-card {
+  background: white;
+  border-radius: 16px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+  padding: 3rem;
+  width: 100%;
+  animation: fadeIn 0.5s ease-out;
+  border: 1px solid #e2e8f0;
 }
 
 @keyframes fadeIn {
-  from { opacity: 0; transform: translateY(20px); }
-  to { opacity: 1; transform: translateY(0); }
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
-.profile-image {
-  width: 200px;
-  height: 200px;
+/* EN-TÊTE DU PROFIL */
+.profile-header {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  margin-bottom: 2.5rem;
+  padding-bottom: 2rem;
+  border-bottom: 1px solid #f1f5f9;
+}
+
+/* PHOTO DE PROFIL */
+.photo-container {
+  flex-shrink: 0;
+}
+
+.profile-photo {
+  width: 140px;
+  height: 140px;
   border-radius: 50%;
   object-fit: cover;
-  border: 5px solid #61dafb;
-  margin-bottom: 20px;
-  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+  border: 4px solid white;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+  transition: transform 0.3s ease;
 }
 
-.profile-info {
-  text-align: center;
+.profile-photo:hover {
+  transform: scale(1.03);
 }
 
-.profile-info h2 {
-  color: #282c34;
-  margin-bottom: 5px;
-  font-size: 2rem;
+/* TITRE DU PROFIL */
+.profile-title {
+  flex: 1;
 }
 
-.profile-info h3 {
-  color: #61dafb;
-  margin-bottom: 15px;
-  font-weight: normal;
+.profile-title h1 {
+  font-size: 2.2rem;
+  font-weight: 600;
+  color: #1e293b;
+  margin-bottom: 0.5rem;
+  letter-spacing: -0.5px;
 }
 
-.bio {
-  color: #666;
-  line-height: 1.6;
-  max-width: 600px;
-  margin: 0 auto;
-  font-size: 1.1rem;
-}
-
-/* Timer */
-.timer {
-  background: #282c34;
-  color: white;
-  padding: 15px;
-  border-radius: 10px;
-  margin: 20px 0;
+.profile-title h2 {
   font-size: 1.2rem;
+  font-weight: 400;
+  color: #64748b;
 }
 
-.timer small {
-  display: block;
-  margin-top: 5px;
-  opacity: 0.7;
-  font-size: 0.9rem;
+/* BIOGRAPHIE */
+.profile-bio {
+  margin-bottom: 2.5rem;
 }
 
-/* Info sur l'état */
-.state-info {
-  background: #e9ecef;
-  padding: 15px;
-  border-radius: 10px;
-  margin-top: 20px;
-  font-family: monospace;
+.profile-bio p {
+  font-size: 1.1rem;
+  line-height: 1.8;
+  color: #475569;
+  text-align: justify;
 }
 
-/* Pied de page */
-.App-footer {
-  background-color: #282c34;
+/* COMPÉTENCES */
+.profile-skills {
+  margin-top: 2rem;
+}
+
+.profile-skills h3 {
+  font-size: 1.4rem;
+  font-weight: 600;
+  color: #1e293b;
+  margin-bottom: 1.5rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 2px solid #f1f5f9;
+}
+
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+  gap: 0.8rem;
+}
+
+.skill-item {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  padding: 0.8rem 1rem;
+  border-radius: 8px;
+  text-align: center;
+  font-size: 0.95rem;
+  color: #475569;
+  transition: all 0.2s ease;
+  font-weight: 500;
+}
+
+.skill-item:hover {
+  background: #3b82f6;
   color: white;
-  padding: 20px;
-  margin-top: 50px;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(59, 130, 246, 0.2);
 }
 
-/* Responsive */
+/* TIMER */
+.timer-display {
+  background: linear-gradient(135deg, #1e293b 0%, #334155 100%);
+  border-radius: 12px;
+  padding: 1.5rem 2rem;
+  width: 100%;
+  text-align: center;
+  color: white;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
+
+.timer-content {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  margin-bottom: 0.5rem;
+}
+
+.timer-icon {
+  font-size: 2rem;
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.7; }
+}
+
+.timer-text {
+  text-align: left;
+}
+
+.timer-value {
+  font-size: 2rem;
+  font-weight: 300;
+  letter-spacing: 1px;
+}
+
+.timer-label {
+  font-size: 0.95rem;
+  opacity: 0.9;
+  font-weight: 400;
+}
+
+.timer-note {
+  font-size: 0.85rem;
+  opacity: 0.7;
+  margin-top: 0.5rem;
+  font-style: italic;
+}
+
+/* INDICATEUR D'ÉTAT */
+.status-indicator {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  padding: 1rem 1.5rem;
+  background: white;
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  border: 1px solid #e2e8f0;
+}
+
+.status-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+
+.status-dot.active {
+  background: #10b981;
+  box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.2);
+}
+
+.status-dot.inactive {
+  background: #ef4444;
+  box-shadow: 0 0 0 4px rgba(239, 68, 68, 0.2);
+}
+
+.status-indicator span {
+  font-size: 0.95rem;
+  color: #64748b;
+  font-weight: 500;
+}
+
+/* PIED DE PAGE */
+.App-footer {
+  background: #1e293b;
+  color: #cbd5e1;
+  text-align: center;
+  padding: 2rem 1rem;
+  margin-top: auto;
+  font-size: 0.95rem;
+}
+
+/* RESPONSIVE */
 @media (max-width: 768px) {
-  .profile-card {
-    flex-direction: column;
-  }
-  
-  .profile-image {
-    width: 150px;
-    height: 150px;
+  .App-header {
+    padding: 2rem 1rem;
   }
   
   .App-header h1 {
+    font-size: 2rem;
+  }
+  
+  .App-main {
+    padding: 2rem 1rem;
+  }
+  
+  .profile-card {
+    padding: 2rem;
+  }
+  
+  .profile-header {
+    flex-direction: column;
+    text-align: center;
+    gap: 1.5rem;
+  }
+  
+  .profile-title h1 {
     font-size: 1.8rem;
+  }
+  
+  .skills-grid {
+    grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+  }
+  
+  .timer-content {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+  
+  .timer-text {
+    text-align: center;
+  }
+  
+  .timer-value {
+    font-size: 1.8rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .profile-photo {
+    width: 120px;
+    height: 120px;
+  }
+  
+  .profile-card {
+    padding: 1.5rem;
+  }
+  
+  .skills-grid {
+    grid-template-columns: repeat(2, 1fr);
   }
 }

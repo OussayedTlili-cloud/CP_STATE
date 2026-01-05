@@ -1,130 +1,151 @@
 // src/PersonProfile.js
-import React from 'react'; // Import de React pour utiliser les composants classe
+import React from 'react';
 
-// Définition du composant PersonProfile en tant que classe
 class PersonProfile extends React.Component {
-  // 1. CONSTRUCTOR - Premier lifecycle exécuté
   constructor(props) {
-    super(props); // Appel obligatoire au constructeur parent
-    console.log('1. Constructor exécuté - Initialisation du state');
+    super(props);
     
-    // Initialisation du state avec les données de la personne
+    // État initial avec vos informations
     this.state = {
-      // Objet person contenant les informations du profil
       person: {
-        fullName: "Marie Dupont", // Nom complet
-        bio: "Développeuse React passionnée avec 5 ans d'expérience dans le développement web moderne. J'aime créer des interfaces utilisateur intuitives et performantes.", // Biographie
-        imgSrc: "https://randomuser.me/api/portraits/women/32.jpg", // URL de l'image
-        profession: "Développeuse Frontend React" // Profession
+        fullName: "Oussayed Tlili",
+        bio: "Développeur FullStack expérimenté avec une expertise approfondie en React, JavaScript et technologies modernes du web. Passionné par la création d'applications performantes, scalables et maintenables.",
+        imgSrc: "/profile.jpg", // Votre photo dans public/
+        profession: "Développeur FullStack - Spécialiste React/JavaScript"
       },
-      shows: false, // Booléen qui contrôle l'affichage du profil
-      mountTime: new Date(), // Date de montage du composant
-      timeSinceMount: 0 // Temps écoulé depuis le montage (en secondes)
+      shows: false,
+      displayStartTime: null,
+      displayDuration: 0
     };
     
-    // Liaison de la méthode toggleShow au contexte actuel (this)
-    // Nécessaire pour que 'this' fonctionne dans les méthodes de classe
     this.toggleShow = this.toggleShow.bind(this);
   }
 
-  // 2. COMPONENTDIDMOUNT - Exécuté après le premier rendu
-  componentDidMount() {
-    console.log('3. ComponentDidMount exécuté - Composant monté');
-    
-    // Configuration d'un intervalle pour mettre à jour le timer
-    // setInterval appelle updateTimer toutes les 1000ms (1 seconde)
-    this.timerID = setInterval(() => this.updateTimer(), 1000);
+  // Bascule l'affichage du profil et gère le timer
+  toggleShow() {
+    if (!this.state.shows) {
+      // Affichage du profil : démarre le timer
+      this.setState({
+        shows: true,
+        displayStartTime: new Date(),
+        displayDuration: 0
+      });
+      
+      this.timerID = setInterval(() => this.updateTimer(), 1000);
+    } else {
+      // Masquage du profil : arrête et réinitialise le timer
+      this.setState({ shows: false, displayDuration: 0 });
+      
+      if (this.timerID) {
+        clearInterval(this.timerID);
+        this.timerID = null;
+      }
+    }
   }
 
-  // 3. COMPONENTWILLUNMOUNT - Exécuté avant la destruction du composant
+  // Met à jour le compteur chaque seconde
+  updateTimer() {
+    if (this.state.shows && this.state.displayStartTime) {
+      const secondsDisplayed = Math.floor(
+        (new Date() - this.state.displayStartTime) / 1000
+      );
+      
+      this.setState({ displayDuration: secondsDisplayed });
+    }
+  }
+
+  // Nettoyage à la destruction du composant
   componentWillUnmount() {
-    console.log('ComponentWillUnmount exécuté - Nettoyage');
-    
-    // Nettoyage essentiel : arrêt de l'intervalle pour éviter les fuites mémoire
     if (this.timerID) {
       clearInterval(this.timerID);
     }
   }
 
-  // Méthode pour mettre à jour le timer
-  updateTimer() {
-    // Calcul du temps écoulé depuis le montage (en secondes)
-    const secondsSinceMount = Math.floor(
-      (new Date() - this.state.mountTime) / 1000
-    );
-    
-    // Mise à jour du state avec le nouveau temps
-    this.setState({
-      timeSinceMount: secondsSinceMount
-    });
-  }
-
-  // Méthode pour basculer l'affichage du profil
-  toggleShow() {
-    console.log('Bouton cliqué - shows:', !this.state.shows);
-    
-    // Mise à jour du state en inversant la valeur de shows
-    // setState déclenche un re-rendu du composant
-    this.setState(prevState => ({
-      shows: !prevState.shows // Inverse la valeur actuelle (true ↔ false)
-    }));
-  }
-
-  // 4. RENDER - Méthode qui retourne le JSX à afficher
   render() {
-    console.log('2. Render exécuté - Génération du JSX');
-    
-    // Destructuring pour accéder facilement aux valeurs du state
-    const { person, shows, timeSinceMount } = this.state;
+    const { person, shows, displayDuration } = this.state;
 
     return (
-      <div className="person-profile">
-        {/* Bouton pour afficher/masquer le profil */}
-        <button 
-          className="toggle-button" 
-          onClick={this.toggleShow} // Au clic, appelle toggleShow
-        >
-          {/* Texte du bouton qui change selon l'état */}
-          {shows ? 'Masquer le Profil' : 'Afficher le Profil'}
-        </button>
+      <div className="person-profile-container">
+        {/* Bouton principal */}
+        <div className="button-container">
+          <button 
+            className="toggle-button" 
+            onClick={this.toggleShow}
+          >
+            {shows ? 'Masquer le Profil' : 'Afficher le Profil'}
+          </button>
+        </div>
 
-        {/* Condition : affiche le profil seulement si shows est true */}
+        {/* Carte de profil conditionnelle */}
         {shows && (
           <div className="profile-card">
-            {/* Image de la personne */}
-            <img 
-              src={person.imgSrc} 
-              alt={person.fullName} 
-              className="profile-image"
-            />
-            
-            {/* Informations du profil */}
-            <div className="profile-info">
-              <h2>{person.fullName}</h2> {/* Nom complet */}
-              <h3>{person.profession}</h3> {/* Profession */}
-              <p className="bio">{person.bio}</p> {/* Biographie */}
+            <div className="profile-header">
+              {/* Photo de profil */}
+              <div className="photo-container">
+                <img 
+                  src={person.imgSrc} 
+                  alt={person.fullName}
+                  className="profile-photo"
+                  onError={(e) => {
+                    e.target.onerror = null;
+                    e.target.src = "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400";
+                  }}
+                />
+              </div>
+              
+              {/* Informations principales */}
+              <div className="profile-title">
+                <h1>{person.fullName}</h1>
+                <h2>{person.profession}</h2>
+              </div>
+            </div>
+
+            {/* Biographie */}
+            <div className="profile-bio">
+              <p>{person.bio}</p>
+            </div>
+
+            {/* Compétences */}
+            <div className="profile-skills">
+              <h3>Compétences Techniques</h3>
+              <div className="skills-grid">
+                <div className="skill-item">React</div>
+                <div className="skill-item">JavaScript</div>
+                <div className="skill-item">TypeScript</div>
+                <div className="skill-item">Node.js</div>
+                <div className="skill-item">Next.js</div>
+                <div className="skill-item">MongoDB</div>
+                <div className="skill-item">Express.js</div>
+                <div className="skill-item">REST APIs</div>
+                <div className="skill-item">Git</div>
+                <div className="skill-item">Docker</div>
+              </div>
             </div>
           </div>
         )}
 
-        {/* Affichage du temps écoulé depuis le montage */}
-        <div className="timer">
-          <p>
-            {/* Affichage conditionnel du texte pluriel/singulier */}
-            Temps écoulé depuis le montage : {timeSinceMount} seconde
-            {timeSinceMount !== 1 ? 's' : ''} {/* Ajout du 's' si pluriel */}
-          </p>
-          <small>(Ce timer continue même si le profil est masqué)</small>
-        </div>
+        {/* Timer conditionnel */}
+        {shows && (
+          <div className="timer-display">
+            <div className="timer-content">
+              <span className="timer-icon">⏱️</span>
+              <div className="timer-text">
+                <p className="timer-value">{displayDuration} seconde{displayDuration !== 1 ? 's' : ''}</p>
+                <p className="timer-label">Temps d'affichage</p>
+              </div>
+            </div>
+            <p className="timer-note">Le compteur se réinitialise à 0 quand le profil est masqué</p>
+          </div>
+        )}
 
-        {/* Information sur l'état actuel */}
-        <div className="state-info">
-          <p>État actuel : shows = {shows.toString()}</p>
-          <p>Profil {shows ? 'visible' : 'masqué'}</p>
+        {/* Indicateur d'état */}
+        <div className="status-indicator">
+          <div className={`status-dot ${shows ? 'active' : 'inactive'}`}></div>
+          <span>Profil {shows ? 'Visible' : 'Masqué'}</span>
         </div>
       </div>
     );
   }
 }
 
-export default PersonProfile; // Export du composant
+export default PersonProfile;
